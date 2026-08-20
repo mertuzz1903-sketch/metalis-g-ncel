@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+
+  <!-- GİRİŞ EKRANI -->
+  <div id="giris-ekrani">
+    <h1>Admin Girişi</h1>
+    <form id="giris-form">
+      <input type="email" id="email" placeholder="E-posta" required>
+      <input type="password" id="sifre" placeholder="Şifre" required>
+      <button type="submit">Giriş Yap</button>
+    </form>
+    <p id="hata-mesaji"></p>
+  </div>
+
+  <!-- ADMIN PANEL (giriş yapınca görünür) -->
+  <div id="panel-ekrani" style="display:none;">
+    <h1>Admin Panel</h1>
+    <p><a href="../index.html">← Siteye dön</a></p>
+    <p>Hoş geldin, <span id="kullanici-email"></span></p>
+    <button id="cikis-btn">Çıkış Yap</button>
+    <hr>
+    <h2>İş Emirleri</h2>
+
+    <form id="is-emri-form">
+      <input type="text" id="baslik" placeholder="Başlık" required>
+      <input type="text" id="aciklama" placeholder="Açıklama">
+      <select id="bolum-secim">
+        <option value="">Bölüm seç</option>
+      </select>
+      <select id="atanan-secim">
+        <option value="">Önce bölüm seç</option>
+      </select>
+      <input type="text" id="veren" placeholder="İşi veren kişi">
+      <input type="date" id="bitis" placeholder="Bitiş tarihi">
+      <button type="submit">İş Emri Ekle</button>
+    </form>
+
+    <div id="is-emri-listesi"></div>
+
+    <hr>
+    <h2>Site Ekibi (Ekibimiz bölümü)</h2>
+    <form id="ekip-form">
+      <input type="text" id="ekip-ad" placeholder="Ad Soyad" required>
+      <input type="text" id="ekip-unvan" placeholder="Unvan">
+      <button type="submit">Ekip Üyesi Ekle</button>
+    </form>
+    <div id="ekip-yonetim-listesi"></div>
+
+    <hr>
+    <h2>Kullanıcılar</h2>
+    <div id="kullanici-listesi"></div>
+
+    <hr>
+    <h2>Ziyaret İstatistikleri</h2>
+    <canvas id="ziyaret-grafik" height="90"></canvas>
+    <div id="cihaz-ozet" style="margin-top:14px; font-family:var(--font-mono); font-size:0.85rem; color:var(--text-dim);"></div>
+
+    <hr>
+    <h2>Son İşlemler</h2>
+    <div id="islem-listesi"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

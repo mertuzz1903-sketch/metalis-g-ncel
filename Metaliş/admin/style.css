@@ -1,0 +1,89 @@
+:root {
+  --bg: #090D0B;
+  --bg-alt: #0D1310;
+  --panel: #101915;
+  --grid-line: rgba(57,255,136,0.06);
+  --text: #DCEAE1;
+  --text-dim: #6E8579;
+  --accent: #39FF88;
+  --accent-dim: #1F8A50;
+  --accent-2: #00D4FF;
+  --warn: #FFB84D;
+  --danger: #FF5C5C;
+  --line: #1E2C24;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--bg);
+  background-size: 42px 42px, 42px 42px, auto;
+  color: var(--text);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 50px 24px 80px;
+}
+
+h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; }
+h1::before { content: "> "; color: var(--accent); }
+
+h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.25rem;
+  border-left: 2px solid var(--accent); padding-left: 10px; margin-top: 40px;
+  text-shadow: 0 0 10px rgba(57,255,136,0.25);
+}
+
+a { color: var(--accent-2); }
+
+#giris-ekrani { max-width: 340px; margin: 100px auto; text-align: center; }
+
+input, select {
+  display: block; width: 100%; padding: 11px 12px; margin: 8px 0; box-sizing: border-box;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+  color: var(--text); font-family: var(--font-mono); font-size: 0.9rem;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-dim); }
+input::placeholder { color: var(--text-dim); }
+
+button {
+  padding: 10px 20px; cursor: pointer; background: var(--accent); color: #061007;
+  border: none; border-radius: 4px; font-family: var(--font-mono); font-weight: 600;
+  box-shadow: 0 0 16px rgba(57,255,136,0.25);
+}
+button:hover { background: #5dffa3; }
+
+#hata-mesaji { color: var(--danger); font-family: var(--font-mono); font-size: 0.85rem; }
+
+#panel-ekrani { max-width: 720px; margin: 0 auto; }
+
+#cikis-btn { background: transparent; border: 1px solid var(--line); color: var(--text-dim); box-shadow: none; }
+#cikis-btn:hover { border-color: var(--danger); color: var(--danger); background: transparent; }
+
+#is-emri-form, #ekip-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+#is-emri-form input, #is-emri-form select, #ekip-form input { flex: 1; min-width: 140px; margin: 0; }
+
+.is-emri-karti {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 14px 16px; margin-bottom: 10px; text-align: left;
+}
+.is-emri-karti:hover { border-color: var(--accent-dim); }
+.is-emri-karti span { color: var(--text-dim); font-size: 0.92rem; }
+.meta-satir { color: var(--text-dim); font-family: var(--font-mono); font-size: 0.75rem; }
+
+.durum-secim { display: inline-block; width: auto; margin: 8px 8px 0 0; }
+
+.sil-btn, .ekip-sil-btn {
+  background: transparent; color: var(--danger); border: 1px solid var(--danger);
+  border-radius: 4px; padding: 6px 12px; margin-left: 4px; cursor: pointer;
+  font-family: var(--font-mono); font-size: 0.8rem; box-shadow: none;
+}
+.sil-btn:hover, .ekip-sil-btn:hover { background: var(--danger); color: #1a0505; }
+
+hr { border: none; border-top: 1px solid var(--line); margin: 30px 0; }

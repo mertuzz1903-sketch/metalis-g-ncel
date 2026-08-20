@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İş Emirleri - Metalis Endüstri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .panel-wrap { max-width: 720px; margin: 60px auto; padding: 0 24px; }
+  .giris-kutu { max-width: 340px; margin: 100px auto; text-align: center; }
+  .giris-kutu input {
+    display: block; width: 100%; padding: 11px 12px; margin: 8px 0;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 4px;
+    color: var(--text); font-family: var(--font-mono);
+  }
+  .giris-kutu button {
+    background: var(--accent); color: #061007; border: none; border-radius: 4px;
+    padding: 10px 20px; font-family: var(--font-mono); font-weight: 600; cursor: pointer;
+    box-shadow: 0 0 16px rgba(57,255,136,0.25);
+  }
+  #hata-mesaji { color: var(--danger); font-family: var(--font-mono); font-size: 0.85rem; }
+  .bolum-basligi { font-family: var(--font-mono); color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  #cikis-btn {
+    background: transparent; border: 1px solid var(--line); color: var(--text-dim);
+    padding: 8px 16px; border-radius: 4px; cursor: pointer; font-family: var(--font-mono);
+  }
+  #cikis-btn:hover { border-color: var(--danger); color: var(--danger); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="index.html" class="logo" style="text-decoration:none;">METALIS<span>ENDÜSTRİ</span></a>
+    <a href="index.html" class="admin-link">← Ana Sayfa</a>
+  </div>
+</header>
+
+<div class="panel-wrap">
+
+  <div id="giris-ekrani" class="giris-kutu">
+    <p class="eyebrow">Bölüm Girişi</p>
+    <h1>İş Emirleri</h1>
+    <form id="giris-form">
+      <input type="email" id="email" placeholder="E-posta" required>
+      <input type="password" id="sifre" placeholder="Şifre" required>
+      <button type="submit">Giriş Yap</button>
+    </form>
+    <p id="hata-mesaji"></p>
+  </div>
+
+  <div id="panel-ekrani" style="display:none;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <p class="bolum-basligi" id="bolum-adi"></p>
+        <h1>İş Emirleri</h1>
+      </div>
+      <button id="cikis-btn">Çıkış Yap</button>
+    </div>
+    <div id="is-listesi" style="margin-top:30px;"></div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="is-emirleri.js"></script>
+</body>
+</html>
